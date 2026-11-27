@@ -1,0 +1,19 @@
+name: Example does not work
+description: One of the examples or client configs in this repository fails.
+labels: [bug]
+body:
+  - type: input
+    id: example
+    attributes:
+      label: Which example?
+      placeholder: e.g. examples/python/get_profile.py
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you run and what did you get?
+      description: Command, error message, and your OS / runtime version. Please do not post API keys.
+      render: shell
+    validations:
+      required: true

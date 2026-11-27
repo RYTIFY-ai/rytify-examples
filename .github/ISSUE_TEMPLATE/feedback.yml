@@ -1,0 +1,28 @@
+name: Feedback or integration idea
+description: Tell us what works, what is missing, or which tool you want an example for.
+labels: [feedback]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - MCP client setup
+        - JSON API
+        - Example code
+        - New integration idea
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened or what would help?
+      description: Please do not post API keys or personal data.
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: Client or framework (optional)
+      placeholder: e.g. Cursor 1.x, LangChain 0.3, n8n 1.x

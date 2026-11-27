@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a wrong fact
+    url: https://rytify.com/report
+    about: Wrong or outdated facts are reported on rytify.com with a source, so they go through the normal review.
+  - name: Bulk access or licence
+    url: https://rytify.com/terms
+    about: Bulk extraction, mirroring and training use need a licence. See the terms for contact details.

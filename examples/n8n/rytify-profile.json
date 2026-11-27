@@ -1,0 +1,62 @@
+{
+  "name": "rytify: verified company profile",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b1f0a3c2-0001-4a8e-9a11-000000000001",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "a1", "name": "subject", "value": "SAP", "type": "string" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b1f0a3c2-0002-4a8e-9a11-000000000002",
+      "name": "Subject",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [220, 0]
+    },
+    {
+      "parameters": {
+        "url": "https://rytify.com/api/profile",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "subject", "value": "={{ $json.subject }}" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b1f0a3c2-0003-4a8e-9a11-000000000003",
+      "name": "rytify profile",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [440, 0]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Keep confirmed facts only. Never guess on ambiguous names.\nconst out = [];\nfor (const item of $input.all()) {\n  const p = item.json;\n  if (p.resolution?.status !== 'exact') {\n    out.push({ json: { status: p.resolution?.status, candidates: p.resolution?.candidates ?? [], hint: p.hint } });\n    continue;\n  }\n  const confirmed = Object.entries(p.facts ?? {})\n    .filter(([, f]) => f.trust === 'confirmed')\n    .map(([field, f]) => ({ field, value: f.value, statement: f.statement, source: f.source?.url }));\n  out.push({ json: { name: p.entity.name, page: p.entity.page, confirmed, alerts: p.alerts ?? [], cite: p.meta?.cite } });\n}\nreturn out;"
+      },
+      "id": "b1f0a3c2-0004-4a8e-9a11-000000000004",
+      "name": "Confirmed facts only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [660, 0]
+    }
+  ],
+  "connections": {
+    "Start": { "main": [[{ "node": "Subject", "type": "main", "index": 0 }]] },
+    "Subject": { "main": [[{ "node": "rytify profile", "type": "main", "index": 0 }]] },
+    "rytify profile": { "main": [[{ "node": "Confirmed facts only", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" },
+  "pinData": {}
+}

@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "rytify": {
+      "type": "http",
+      "url": "https://rytify.com/mcp"
+    }
+  }
+}
