@@ -18,7 +18,7 @@ import urllib.parse
 import urllib.request
 
 BASE_URL = os.environ.get("RYTIFY_BASE_URL", "https://rytify.com")
-USER_AGENT = "rytify-examples/1.0 (+https://github.com/TropicViceMusic/rytify-examples)"
+USER_AGENT = "rytify-examples/1.0 (+https://github.com/RYTIFY-ai/rytify-examples)"
 
 
 def get_profile(subject=None, lei=None, domain=None, jurisdiction=None):

@@ -9,7 +9,7 @@ import urllib.request
 from langchain_core.tools import tool
 
 BASE_URL = "https://rytify.com"
-HEADERS = {"Accept": "application/json", "User-Agent": "rytify-examples/1.0 (+https://github.com/TropicViceMusic/rytify-examples)"}
+HEADERS = {"Accept": "application/json", "User-Agent": "rytify-examples/1.0 (+https://github.com/RYTIFY-ai/rytify-examples)"}
 
 
 def _get(path, params):
