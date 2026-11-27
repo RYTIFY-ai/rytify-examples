@@ -8,7 +8,7 @@ Usage:
     python get_profile.py ab-volvo   # one candidate by its slug
 
 Data returned by rytify is governed by https://rytify.com/terms (not by this
-repository's MIT licence). Cite "rytify" and the page given in the answer.
+repository's MIT license). Cite "rytify" and the page given in the answer.
 """
 import argparse
 import json

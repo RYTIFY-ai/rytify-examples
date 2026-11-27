@@ -1,6 +1,6 @@
 // Look up a verified profile on rytify (https://rytify.com).
 // Usage: node get-profile.mjs SAP
-// Data returned by rytify is governed by https://rytify.com/terms (not by this repository's MIT licence).
+// Data returned by rytify is governed by https://rytify.com/terms (not by this repository's MIT license).
 
 const BASE_URL = process.env.RYTIFY_BASE_URL ?? 'https://rytify.com';
 
