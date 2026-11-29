@@ -10,7 +10,9 @@ This repository shows how to connect rytify to your AI tools in a few minutes, t
 - How facts are collected and reviewed: https://rytify.com/methodology
 - Terms of use: https://rytify.com/terms
 
-> rytify is in early access. Facts with sources only. No investment, medical or legal advice, no prices.
+> rytify is in early access (open alpha). Facts with sources only. No investment, medical or legal advice, no prices.
+
+**Where it stands (29 Nov 2026, live numbers at https://rytify.com/stats):** about 14,500 published facts on about 3,000 companies plus a few countries, cities and crypto assets; about 8,200 of them confirmed. Facts that fail review are held back, not published: currently about 15,000 statements are in quarantine. Coverage is still small and growing; if a subject is missing, `get_profile` says `not_found` instead of guessing.
 
 ## Try it in five seconds
 
@@ -21,52 +23,41 @@ curl "https://rytify.com/api/profile?subject=SAP"
 You get the company's identity (legal name, LEI, official website …) and its key facts. Each fact carries a `trust` level, a `source` with a verbatim `quote`, a date and a page you can cite.
 
 <details>
-<summary>Example response (shortened, live data from 27 Nov 2026)</summary>
+<summary>Example response (<code>detail=full</code>, shortened, live data from 29 Nov 2026)</summary>
 
 ```json
 {
   "resolution": { "status": "exact", "matched_by": "slug", "candidates": [] },
+  "answer": "SAP (company) – legal name: SAP SE; legal form: European company (SE); lei: 529900D6BF99LW9R2E68; headquarters: Walldorf, Germany; official website: https://www.sap.com/ (likely).",
   "entity": { "name": "SAP", "kind": "company", "slug": "sap", "galaxy": "finance",
               "page": "https://rytify.com/knowledge/finance/sap" },
-  "identifiers": { "lei": "529900D6BF99LW9R2E68", "wikidata": "Q552581", "official_website": "https://www.sap.com/" },
-  "identifier_trust": { "lei": "confirmed", "official_website": "confirmed", "wikidata": "source_reference" },
+  "identifiers": { "lei": "529900D6BF99LW9R2E68", "wikidata": "Q552581" },
+  "identifier_trust": { "lei": "confirmed", "wikidata": "source_reference" },
   "facts": {
     "legal_name": {
       "value": "SAP SE",
       "trust": "confirmed",
-      "statement": "The legal name of the company is SAP SE.",
+      "statement": "The legal name of SAP is SAP SE.",
       "source": { "name": "GLEIF (Global LEI Index)",
                   "url": "https://search.gleif.org/#/record/529900D6BF99LW9R2E68",
                   "quote": "legal name: SAP SE" },
       "as_of": "2026-11-25",
       "fact_id": "9a0619a2-3588-4ee7-8ac7-a5adb3330026"
     },
-    "headquarters": {
-      "value": "Walldorf, Germany",
-      "trust": "confirmed",
-      "statement": "The company is headquartered in Walldorf, Germany.",
-      "source": { "name": "Wikidata Q552581", "url": "https://www.wikidata.org/wiki/Q552581",
-                  "quote": "headquarters location (P159): Walldorf" },
-      "as_of": "2026-11-27",
-      "fact_id": "bbd9999e-2098-4bb6-b515-dd6851d04388"
-    },
-    "ceo": {
-      "value": "Christian Klein",
+    "official_website": {
+      "value": "https://www.sap.com/",
       "trust": "likely",
-      "statement": "Christian Klein has been chief executive officer of the company since October 2019.",
+      "statement": "The official website of SAP is https://www.sap.com/.",
       "source": { "name": "Wikidata Q552581", "url": "https://www.wikidata.org/wiki/Q552581",
-                  "quote": "chief executive officer (P169): Christian Klein (since October 2019)" },
+                  "quote": "official website (P856): https://www.sap.com/" },
       "as_of": "2026-11-27",
-      "fact_id": "cd24c6c0-adc9-4f6c-96af-b123f4f8bdf3"
+      "fact_id": "8716ce6e-f1aa-4889-b664-8d6f61e7396a"
     }
   },
-  "not_yet_verified": ["lei_status", "chair", "parent"],
-  "alerts": [
-    { "type": "possibly_outdated", "field": "ceo",
-      "note": "Office holder not confirmed by two routes; check that the person is still in office.",
-      "fact_id": "cd24c6c0-adc9-4f6c-96af-b123f4f8bdf3" }
-  ],
-  "facts_total": 12,
+  "not_yet_verified": ["lei_status", "ceo", "chair", "founded", "industry", "parent"],
+  "alerts": [],
+  "not_to_be_confused_with": [ { "slug": "sapporo-breweries", "name": "Sapporo Breweries" } ],
+  "facts_total": 5,
   "meta": {
     "cite": "Source: rytify (https://rytify.com/knowledge/finance/sap)",
     "follow_up": "get_fact(fact_id) returns a fact with its full evidence chain and review history.",
@@ -75,12 +66,14 @@ You get the company's identity (legal name, LEI, official website …) and its k
 }
 ```
 
-Facts change as rytify re-checks them; always read the live answer.
+The default (`detail=short`) answers with fewer tokens: one line per field with value, trust and source. Fields rytify has not verified yet are listed in `not_yet_verified` instead of being guessed. Facts change as rytify re-checks them; always read the live answer.
 </details>
 
 ## Connect in one minute
 
 MCP server address (Streamable HTTP, no authentication): `https://rytify.com/mcp`
+
+Listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/) as `com.rytify/rytify`.
 
 **Claude Code**
 
