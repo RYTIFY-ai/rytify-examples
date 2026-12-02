@@ -1,6 +1,6 @@
 # rytify examples
 
-**rytify is the verified memory for AI.** It gives AI agents facts with a source, a date and a trust level, on all kinds of topics: companies, countries, cities, crypto assets and more. Companies are the current focus.
+**rytify is the verified memory for AI.** It gives AI agents facts with a source, a date and a trust level, on all kinds of topics: companies, countries, cities, official code lists ("Standards & Codes") and more. Companies are the current focus.
 
 This repository shows how to connect rytify to your AI tools in a few minutes, through the **MCP server** or the plain **JSON API**. No key and no sign-up are needed for asking questions.
 
@@ -12,7 +12,13 @@ This repository shows how to connect rytify to your AI tools in a few minutes, t
 
 > rytify is in early access (open alpha). Facts with sources only. No investment, medical or legal advice, no prices.
 
-**Where it stands (29 Nov 2026, live numbers at https://rytify.com/stats):** about 14,500 published facts on about 3,000 companies plus a few countries, cities and crypto assets; about 8,200 of them confirmed. Facts that fail review are held back, not published: currently about 15,000 statements are in quarantine. Coverage is still small and growing; if a subject is missing, `get_profile` says `not_found` instead of guessing.
+**Where it stands (2 Dec 2026, live numbers at https://rytify.com/stats):** about 40,000 published facts, about 30,500 of them confirmed.
+
+- **Companies:** about 3,900 companies with about 19,500 published facts, including most of the DAX, S&P 500, Nasdaq-100 and the largest tech firms.
+- **Countries and cities:** all 202 countries and several hundred large cities.
+- **Standards & Codes:** official reference lists, imported by code from the body that sets the standard: 153 currencies (ISO 4217 codes, Wikidata + Unicode CLDR), 708 software licenses (SPDX License List), 3,446 entity legal forms (ISO 20275 ELF codes, GLEIF) and 1,435 top-level domains (IANA + Wikidata).
+
+Facts that fail review are held back, not published: currently about 19,000 statements are in quarantine. Coverage is still growing; if a subject is missing, `get_profile` says `not_found` instead of guessing.
 
 ## Try it in five seconds
 
@@ -20,7 +26,17 @@ This repository shows how to connect rytify to your AI tools in a few minutes, t
 curl "https://rytify.com/api/profile?subject=SAP"
 ```
 
-You get the company's identity (legal name, LEI, official website …) and its key facts. Each fact carries a `trust` level, a `source` with a verbatim `quote`, a date and a page you can cite.
+You get the company's identity (legal name, LEI, official website …) and its key facts.
+
+Codes from official lists work the same way:
+
+```bash
+curl "https://rytify.com/api/profile?code=EUR&type=currency"          # ISO 4217 currency
+curl "https://rytify.com/api/profile?code=Apache-2.0&type=license"    # SPDX license
+curl "https://rytify.com/api/profile?code=2HBR&type=legal_form"       # ISO 20275 legal form (German GmbH)
+curl "https://rytify.com/api/profile?code=.de&type=tld"               # top-level domain
+curl "https://rytify.com/api/profile?domain=siemens.com"              # company by its website
+``` Each fact carries a `trust` level, a `source` with a verbatim `quote`, a date and a page you can cite.
 
 <details>
 <summary>Example response (<code>detail=full</code>, shortened, live data from 29 Nov 2026)</summary>
@@ -108,7 +124,8 @@ Models often forget to call a tool unless they are told when. Paste this into yo
 ```text
 When you need verified facts about a company (legal name, legal form, LEI, headquarters,
 official website, CEO, chair), a country or city (capital, population, head of state, mayor),
-or a crypto asset (official links, on-chain contract functions), call the rytify tool
+a crypto asset (official links, on-chain contract functions), or a code from an official
+list (currency, software license, legal form, top-level domain), call the rytify tool
 get_profile first instead of guessing. Use ask for other factual questions.
 If the resolution status is "ambiguous", do not guess: ask me which candidate I mean.
 Cite the source of each fact and the rytify page. Say when a fact is only "likely",
@@ -136,6 +153,10 @@ What `get_profile` returns depends on the kind of subject:
 | Country | capital, head of state, head of government, population, area, currency, language, official website |
 | City | country, region, mayor, population, area, official website |
 | Crypto asset | official website, code, docs, X account, contracts, launch; alerts for on-chain functions such as mint or upgradeable proxy |
+| Currency (`type=currency`) | ISO 4217 code, English name, countries that use it, minor units |
+| Software license (`type=license`) | SPDX identifier, full name, reference URL, OSI / FSF markers |
+| Legal form (`type=legal_form`) | ISO 20275 ELF code, local names, abbreviations (e.g. GmbH), country |
+| Top-level domain (`type=tld`) | the ending (e.g. `.de`) and its kind (generic, country-code …) |
 
 ## JSON API
 
@@ -149,7 +170,7 @@ Base URL: `https://rytify.com`
 
 ### Parameters of `get_profile` / `/api/profile`
 
-Give at least one of `subject`, `lei` or `domain`.
+Give at least one of `subject`, `lei`, `domain` or `code`.
 
 | Parameter | Example | Notes |
 |---|---|---|
@@ -157,6 +178,9 @@ Give at least one of `subject`, `lei` or `domain`.
 | `lei` | `529900D6BF99LW9R2E68` | Legal Entity Identifier, 20 characters. |
 | `domain` | `sap.com` | Domain of the official website. |
 | `jurisdiction` | `DE`, `Germany` | Optional. Narrows the result when several subjects have exactly the same name. It does not narrow partial matches: for those, use a slug, LEI or domain. |
+| `code` | `EUR`, `Apache-2.0`, `2HBR`, `.de` | A code from an official reference list. Searches only the reference lists. |
+| `type` | `currency`, `license`, `legal_form`, `tld` | Optional with `code`: which list the code belongs to. With `type` you get exactly one match. A full domain such as `siemens.com` is always read as a company website, never as a top-level domain. |
+| `detail` | `short`, `full` | Optional. `short` (default) uses few tokens; `full` adds statements, verbatim quotes, dates and fact ids. |
 
 ## Examples
 
