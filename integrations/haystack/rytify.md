@@ -6,12 +6,14 @@ authors:
     - name: rytify
       socials:
         github: RYTIFY-ai
+pypi: https://pypi.org/project/mcp-haystack/
 repo: https://github.com/RYTIFY-ai/rytify-examples
 type: Tool Integration
 report_issue: https://github.com/RYTIFY-ai/rytify-examples/issues
 logo: /logos/rytify.png
 version: Haystack 2.0
 toc: true
+mcp: true
 ---
 ### **Table of Contents**
 - [Overview](#overview)
@@ -23,7 +25,7 @@ toc: true
 
 [rytify](https://rytify.com) is a knowledge base of verified facts for AI agents. Every fact comes with a source link, a verbatim quote, a date and a trust level (`confirmed`, `likely`, `disputed`). Companies are covered best (legal name, legal form, LEI and LEI status, headquarters, official website, parent company), with facts from official registers such as GLEIF and SEC EDGAR; countries, cities and official reference lists (currencies, software licenses) are also included.
 
-rytify is served as a remote MCP server at `https://rytify.com/mcp` (Streamable HTTP). It is free and needs no API key. When rytify has no verified data or a name is ambiguous, it says so (`not_found`, `ambiguous`) instead of guessing, so your agent can ask the user rather than invent an answer.
+rytify is served as a remote MCP server at `https://rytify.com/mcp` (Streamable HTTP). It is free and needs no API key. This integration doesn't ship its own package: it uses `mcp-haystack`'s `MCPToolset` to connect a Haystack agent to the rytify server. When rytify has no verified data or a name is ambiguous, it says so (`not_found`, `ambiguous`) instead of guessing, so your agent can ask the user rather than invent an answer.
 
 Tools offered by the server:
 

@@ -33,8 +33,8 @@ an answer.
 
 ## Prerequisites
 
-- None. The rytify MCP server is free and needs no API key or account. Usage is
-  rate-limited per client.
+- No API key or account: the rytify MCP server is free (rate-limited per client).
+- Python: install ADK with MCP support, `pip install "google-adk[mcp]"`.
 
 ## Use with agent
 
