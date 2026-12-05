@@ -1,0 +1,29 @@
+name: Publish Python package
+
+on:
+  push:
+    tags: ["langchain-rytify-v*", "llama-index-tools-rytify-v*"]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write   # trusted publishing, no token stored
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Pick package from tag
+        run: |
+          case "$GITHUB_REF_NAME" in
+            langchain-rytify-v*) echo "PKG=packages/langchain-rytify" >> $GITHUB_ENV ;;
+            llama-index-tools-rytify-v*) echo "PKG=packages/llama-index-tools-rytify" >> $GITHUB_ENV ;;
+          esac
+      - name: Test and build
+        run: |
+          pip install build "$PKG[test]"
+          pytest -q "$PKG/tests" -m "not integration"
+          python -m build "$PKG" --outdir dist
+      - uses: pypa/gh-action-pypi-publish@release/v1

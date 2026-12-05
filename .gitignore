@@ -3,3 +3,8 @@ __pycache__/
 node_modules/
 .venv/
 .env
+node_modules/
+dist/
+*.egg-info/
+__pycache__/
+.pytest_cache/

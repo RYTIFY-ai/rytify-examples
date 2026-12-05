@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "llama-index-tools-rytify"
+version = "0.1.0"
+description = "LlamaIndex tool spec for rytify: verified facts with sources for AI agents"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "rytify" }]
+keywords = ["llama-index", "rytify", "facts", "grounding", "company data", "LEI", "agents"]
+dependencies = ["llama-index-core>=0.12,<0.20"]
+
+[project.urls]
+Homepage = "https://rytify.com"
+Documentation = "https://rytify.com/agents"
+Source = "https://github.com/RYTIFY-ai/rytify-examples/tree/main/packages/llama-index-tools-rytify"
+Issues = "https://github.com/RYTIFY-ai/rytify-examples/issues"
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["llama_index"]
+
+[tool.llamahub]
+contains_example = false
+import_path = "llama_index.tools.rytify"
+
+[tool.llamahub.class_authors]
+RytifyToolSpec = "RYTIFY-ai"
