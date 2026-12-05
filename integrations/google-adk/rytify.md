@@ -1,6 +1,6 @@
 ---
 catalog_title: rytify
-catalog_description: Verified facts on companies and other subjects, each with a source and a trust level
+catalog_description: Look up verified company facts with sources and trust levels
 catalog_icon: /integrations/assets/rytify.png
 catalog_tags: ["data", "mcp"]
 ---
@@ -94,8 +94,8 @@ an answer.
         export { rootAgent };
         ```
 
-Try it with a prompt such as *"What is the LEI of SAP, and is it still
-active?"* or *"Where is Siemens headquartered? Cite your source."*
+Try it with a prompt such as *"What is the LEI of SAP?"* or *"Where is
+Continental headquartered?"* (the agent asks which Continental is meant).
 
 ## Available tools
 
@@ -108,7 +108,7 @@ Tool | Description
 `list_topics` | Overview of the knowledge areas and the subjects that have facts
 `submit_knowledge` | Submit a missing fact or a correction with a public source; it is reviewed before it is published
 
-## Resources
+## Additional resources
 
 - [rytify setup guide for agents](https://rytify.com/agents)
 - [How facts are collected and reviewed](https://rytify.com/methodology)
