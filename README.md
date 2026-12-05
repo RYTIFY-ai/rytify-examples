@@ -169,6 +169,11 @@ Give at least one of `subject`, `lei` or `domain`.
 | [examples/langchain](examples/langchain) | rytify as a LangChain tool (REST or MCP adapter) |
 | [examples/llamaindex](examples/llamaindex) | rytify as a LlamaIndex tool |
 | [examples/n8n](examples/n8n) | An n8n workflow with an HTTP Request node |
+| [templates/n8n](templates/n8n) | Ready-made n8n templates: enrich a company list with sourced facts; a chat agent over the rytify MCP server |
+| [packages](packages) | `langchain-rytify`, `llama-index-tools-rytify` and `@rytify/ai-sdk` (Vercel AI SDK) |
+| [integrations](integrations) | rytify pages for the Haystack and Google ADK integration catalogs |
+
+Other frameworks connect through MCP with one setting, for example CrewAI (`mcps=["https://rytify.com/mcp"]`), Haystack (`MCPToolset` with `StreamableHttpServerInfo`) and Google ADK (`McpToolset` with `StreamableHTTPConnectionParams`).
 
 ## How to read the answers
 

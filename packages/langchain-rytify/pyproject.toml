@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "langchain-rytify"
+description = "LangChain tools for rytify: verified facts with sources for AI agents"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "rytify" }]
+keywords = ["langchain", "rytify", "facts", "grounding", "company data", "LEI", "agents"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Intended Audience :: Developers",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = ["langchain-core>=0.3,<2"]
+dynamic = ["version"]
+
+[project.urls]
+Homepage = "https://rytify.com"
+Documentation = "https://rytify.com/agents"
+Source = "https://github.com/RYTIFY-ai/rytify-examples/tree/main/packages/langchain-rytify"
+Issues = "https://github.com/RYTIFY-ai/rytify-examples/issues"
+
+[project.optional-dependencies]
+test = ["pytest>=8", "langchain-tests>=0.3"]
+
+[tool.hatch.version]
+path = "langchain_rytify/_version.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["langchain_rytify", "tests", "README.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+markers = ["integration: calls the live rytify API"]

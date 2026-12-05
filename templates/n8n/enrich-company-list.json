@@ -1,0 +1,310 @@
+{
+  "name": "Enrich a company list with verified, sourced facts (rytify)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Enrich a company list with verified, sourced facts\n\n**What it does**\nTakes a list of companies (name, LEI or website domain) and looks each one up in [rytify](https://rytify.com), a free knowledge base of verified facts. For every company you get legal name, legal form, LEI and LEI status, headquarters, official website, founding year, industry and parent company, each with its **trust level** and **source link** (GLEIF, SEC EDGAR, Wikidata, official registers).\n\nNothing is guessed: if a name matches several companies or rytify has no verified data yet, the row goes to **Needs review** with a ready-made question instead of a wrong answer.\n\n**Setup (2 minutes)**\n1. No account, API key or credentials needed.\n2. Put your companies in **Companies to enrich** (or replace that node with Google Sheets / Airtable / CSV).\n3. In **Settings**, choose `confirmed` (only facts confirmed by two independent routes or an official register) or `likely`.\n4. Click **Execute workflow**.\n\n**Limits**\nFree, about 1 request per second (built into the HTTP node). Coverage is strongest for listed and large companies; small private companies are often not in rytify yet. Facts with sources only: no prices, no investment advice.\n",
+        "height": 620,
+        "width": 460,
+        "color": 5
+      },
+      "id": "8fa34c2b-dfb3-4c4e-ac16-e1b32dee54f5",
+      "name": "Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -560,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 1. Your input\nOne item per company with `name`, `lei` or `domain`. Add `jurisdiction` (e.g. `DE`) when a name is common.\n\nSwap this node for **Google Sheets → Get rows** or **Read CSV** and map the same field names.",
+        "height": 300,
+        "width": 460,
+        "color": 7
+      },
+      "id": "f5bdad96-48e8-49ab-b269-8e99ee6d1497",
+      "name": "Note: input",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 2. Look up each company\n`GET https://rytify.com/api/profile` with `detail=full`.\nBatching sends 1 request per second. Errors do not stop the run; they end up in **Needs review**.",
+        "height": 300,
+        "width": 260,
+        "color": 7
+      },
+      "id": "ca82ceb2-4b46-437d-ad6c-824d92b474fd",
+      "name": "Note: lookup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        460,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 3. Output\n**Verified rows:** one flat row per company, each field with `_trust` and `_source`.\n**Needs review:** ambiguous names, companies not in rytify yet, failed requests.\n\nAdd **Google Sheets → Append row** or **Convert to File (CSV)** after either node to save the results.",
+        "height": 520,
+        "width": 500,
+        "color": 7
+      },
+      "id": "e16e3ff9-d8d1-4124-98a4-0f2bf789ae35",
+      "name": "Note: output",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        760,
+        -200
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "e2f38260-04ce-4316-939d-ac82012a3091",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "19b61fd8-1af8-472a-b4c2-61584e21bb08",
+              "name": "minimum_trust",
+              "value": "confirmed",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "6b589ab8-0d7b-46ae-856c-7aca5e13be7f",
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        160,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// One item per company you want to enrich.\n// Give at least one of: name, lei (20-character Legal Entity Identifier) or domain (official website).\n// jurisdiction (ISO country code or country name) is optional and narrows same-name results.\n// Replace this node with Google Sheets, Airtable, a CSV file or any other source that outputs the same fields.\nreturn [\n  { json: { name: 'SAP' } },\n  { json: { name: 'Apple Inc.' } },\n  { json: { domain: 'siemens.com' } },\n  { json: { name: 'Allianz', jurisdiction: 'DE' } },\n  { json: { name: 'Continental' } }, // matches several companies: lands in \"Needs review\" \n];"
+      },
+      "id": "f691cbbc-6d6a-47b4-932a-e7485af56085",
+      "name": "Companies to enrich",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        320,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://rytify.com/api/profile",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "subject",
+              "value": "={{ $json.name ?? '' }}"
+            },
+            {
+              "name": "lei",
+              "value": "={{ $json.lei ?? '' }}"
+            },
+            {
+              "name": "domain",
+              "value": "={{ $json.domain ?? '' }}"
+            },
+            {
+              "name": "jurisdiction",
+              "value": "={{ $json.jurisdiction ?? '' }}"
+            },
+            {
+              "name": "detail",
+              "value": "full"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "rytify-n8n-template/1.0 (enrich-company-list)"
+            }
+          ]
+        },
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 1000
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 20000
+        }
+      },
+      "id": "ecc2a0f5-c0ba-4973-9fc2-609b779b4e6b",
+      "name": "Look up on rytify",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        540,
+        0
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "6b4980c4-25bc-4823-b12f-b6758a342823",
+              "leftValue": "={{ $json.body?.resolution?.status }}",
+              "rightValue": "exact",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "f7e33a5a-b584-4c77-8405-44fff8b1886a",
+      "name": "Exact match?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        800,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Turn each verified profile into one flat row.\n// Every value carries its trust level and source link, so a reader can check it.\n// Disputed values are left out on purpose: rytify says sources contradict each other.\nconst minTrust = $('Settings').first().json.minimum_trust; // 'confirmed' or 'likely'\nconst allowed = minTrust === 'confirmed' ? ['confirmed'] : ['confirmed', 'likely'];\nconst fields = ['legal_name', 'legal_form', 'lei', 'lei_status', 'headquarters', 'official_website', 'founded', 'industry', 'parent', 'ceo', 'chair'];\n\nconst asText = (v) => {\n  if (v === null || v === undefined) return '';\n  if (typeof v === 'object') return v.value ?? v.name ?? JSON.stringify(v);\n  return String(v);\n};\n\nreturn $input.all().map((item, i) => {\n  const p = item.json.body;\n  const input = $('Companies to enrich').itemMatching(i)?.json ?? {};\n  const row = {\n    input: input.name ?? input.lei ?? input.domain ?? '',\n    status: 'verified',\n    name: p.entity?.name ?? '',\n    rytify_page: p.entity?.page ?? '',\n  };\n  for (const f of fields) {\n    const fact = p.facts?.[f];\n    if (fact && allowed.includes(fact.trust)) {\n      row[f] = asText(fact.value ?? fact.statement);\n      row[`${f}_trust`] = fact.trust;\n      row[`${f}_source`] = fact.source?.url ?? '';\n    } else {\n      row[f] = '';\n      row[`${f}_trust`] = fact ? `${fact.trust} (left out)` : 'not verified yet';\n      row[`${f}_source`] = '';\n    }\n  }\n  row.alerts = (p.alerts ?? []).map((a) => `${a.type}${a.field ? ' (' + a.field + ')' : ''}`).join('; ');\n  row.cite = p.meta?.cite ?? '';\n  return { json: row, pairedItem: item.pairedItem };\n});"
+      },
+      "id": "75c277dd-1dda-4f87-9a07-7b3a67f840df",
+      "name": "Verified rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Rows that need a human decision. Nothing here is guessed.\n// - ambiguous: several companies match; pick one and add lei, domain or jurisdiction to the input\n// - not_found: rytify has no verified data yet (it may queue the company for verification; try again later)\n// - error: the request failed (rate limit, network); run again later\nreturn $input.all().map((item, i) => {\n  const r = item.json;\n  const p = r.body ?? {};\n  const input = $('Companies to enrich').itemMatching(i)?.json ?? {};\n  const status = p.resolution?.status ?? 'error';\n  return {\n    json: {\n      input: input.name ?? input.lei ?? input.domain ?? '',\n      status,\n      question_for_you: p.ask_user ?? p.error ?? r.error?.message ?? 'Request failed, try again later.',\n      candidates: (p.resolution?.candidates ?? []).map((c) => c.name + (c.slug ? ` [${c.slug}]` : '')).join('; '),\n      queued_for_verification: p.queued === true,\n    },\n    pairedItem: item.pairedItem,\n  };\n});"
+      },
+      "id": "bba81347-cf8f-40d7-953f-3aea482cd641",
+      "name": "Needs review",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        120
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Companies to enrich",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Companies to enrich": {
+      "main": [
+        [
+          {
+            "node": "Look up on rytify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Look up on rytify": {
+      "main": [
+        [
+          {
+            "node": "Exact match?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Exact match?": {
+      "main": [
+        [
+          {
+            "node": "Verified rows",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Needs review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}
