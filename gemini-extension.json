@@ -1,0 +1,11 @@
+{
+  "name": "rytify",
+  "version": "0.3.4",
+  "description": "Verified facts with source, date and trust level for AI agents: companies, universities, species, countries, cities, official codes. Remote MCP server, no key needed.",
+  "mcpServers": {
+    "rytify": {
+      "httpUrl": "https://rytify.com/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

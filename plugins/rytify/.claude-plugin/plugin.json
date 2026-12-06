@@ -1,0 +1,19 @@
+{
+  "name": "rytify",
+  "displayName": "rytify",
+  "version": "0.3.4",
+  "description": "Verified facts for AI agents: companies, universities, species, countries, cities and official codes, each with a source, a date and a trust level. Remote MCP server, no key needed.",
+  "author": {
+    "name": "rytify",
+    "url": "https://rytify.com"
+  },
+  "homepage": "https://rytify.com/agents",
+  "repository": "https://github.com/RYTIFY-ai/rytify-examples",
+  "license": "MIT",
+  "keywords": ["mcp", "facts", "verification", "companies", "lei", "knowledge-base"],
+  "icon": "./logo.png",
+  "documentationUrl": "https://rytify.com/agents",
+  "privacyPolicyUrl": "https://rytify.com/privacy",
+  "termsOfServiceUrl": "https://rytify.com/terms",
+  "network": { "hosts": ["rytify.com"] }
+}

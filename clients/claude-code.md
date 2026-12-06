@@ -26,3 +26,14 @@ To share the server with your team, add it to the project's `.mcp.json` instead:
   }
 }
 ```
+
+## As a plugin
+
+This repository is also a Claude Code plugin marketplace. Inside Claude Code:
+
+```bash
+/plugin marketplace add RYTIFY-ai/rytify-examples
+/plugin install rytify@rytify
+```
+
+The plugin only adds the MCP server above; it runs no local code.

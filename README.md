@@ -93,10 +93,27 @@ claude mcp add --transport http rytify https://rytify.com/mcp
 
 **Claude (claude.ai and desktop app):** Settings → Connectors → Add custom connector → `https://rytify.com/mcp`
 
+**Claude Code plugin** (installs the MCP server in one step)
+
+```bash
+/plugin marketplace add RYTIFY-ai/rytify-examples
+/plugin install rytify@rytify
+```
+
+**Gemini CLI extension**
+
+```bash
+gemini extensions install https://github.com/RYTIFY-ai/rytify-examples
+```
+
+**Cline:** see [llms-install.md](llms-install.md) (Cline can also set it up on its own from that file).
+
 | Client | Full guide |
 |---|---|
 | Claude (claude.ai and desktop app) | [clients/claude.md](clients/claude.md) |
 | Claude Code | [clients/claude-code.md](clients/claude-code.md) |
+| Gemini CLI | [clients/gemini-cli.md](clients/gemini-cli.md) |
+| Cline | [llms-install.md](llms-install.md) |
 | Cursor | [clients/cursor.md](clients/cursor.md) |
 | VS Code (GitHub Copilot agent mode) | [clients/vscode.md](clients/vscode.md) |
 | Other MCP clients | [clients/other.md](clients/other.md) |
