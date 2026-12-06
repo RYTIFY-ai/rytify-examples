@@ -1,0 +1,40 @@
+name: Cline install test
+# Installs rytify in the Cline CLI using only llms-install.md and checks that Cline lists
+# and calls the rytify MCP tool. The "model" is a scripted local stub, so no API key or cost.
+on:
+  workflow_dispatch:
+  push:
+    paths: ['llms-install.md', 'ci/cline-test/**', '.github/workflows/cline-test.yml']
+jobs:
+  cline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      D: ${{ runner.temp }}/cline
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: MCP settings from llms-install.md
+        run: node ci/cline-test/extract-config.mjs llms-install.md "$D/data/settings"
+      - name: Start scripted model
+        run: |
+          MOCK_LOG="$D/mock.log" nohup node ci/cline-test/mock-llm.mjs > "$D/mock.out" 2>&1 &
+          sleep 2; cat "$D/mock.out"
+      - name: Run Cline
+        run: |
+          mkdir -p "$D/work"
+          npx -y cline@3.0.76 --version
+          npx -y cline@3.0.76 auth openai-compatible -k dummy -m mock -b http://127.0.0.1:8787/v1 --data-dir "$D/data"
+          npx -y cline@3.0.76 --data-dir "$D/data" -P openai-compatible -m mock --json -c "$D/work" -t 120 \
+            "Use the rytify MCP server tool get_profile to look up SAP." > "$D/out.json"
+      - name: Check result
+        run: |
+          echo "== Tools Cline offered the model =="; head -1 "$D/mock.log" | jq -c .tools
+          echo "== rytify tool result as Cline returned it =="; jq -r '.toolResults[0] // empty' "$D/mock.log" | head -c 1500; echo
+          echo "== Cline final =="; grep '"run_result"' "$D/out.json" | jq -c '{finishReason, text: (.text[0:400])}'
+          head -1 "$D/mock.log" | jq -e '.tools | index("rytify__get_profile")' > /dev/null
+          grep -q '529900D6BF99LW9R2E68' "$D/mock.log"
+          grep -q 'GLEIF' "$D/mock.log"
+          grep '"run_result"' "$D/out.json" | jq -e '.finishReason == "completed"' > /dev/null
+          echo "PASS: Cline connected to rytify, called get_profile and got SAP's LEI from GLEIF"
