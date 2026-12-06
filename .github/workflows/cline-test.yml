@@ -24,9 +24,10 @@ jobs:
       - name: Run Cline
         run: |
           mkdir -p "$D/work"
-          npx -y cline@3.0.76 --version
-          npx -y cline@3.0.76 auth openai-compatible -k dummy -m mock -b http://127.0.0.1:8787/v1 --data-dir "$D/data"
-          npx -y cline@3.0.76 --data-dir "$D/data" -P openai-compatible -m mock --json -c "$D/work" -t 120 \
+          npm install -g cline@3.0.76
+          cline --version
+          cline auth openai-compatible -k dummy -m mock -b http://127.0.0.1:8787/v1 --data-dir "$D/data"
+          cline --data-dir "$D/data" -P openai-compatible -m mock --json -c "$D/work" -t 120 \
             "Use the rytify MCP server tool get_profile to look up SAP." > "$D/out.json"
       - name: Check result
         run: |
