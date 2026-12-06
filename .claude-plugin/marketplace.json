@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "rytify",
+  "description": "rytify, the verified memory for AI: facts with source, date and trust level via a remote MCP server.",
+  "owner": {
+    "name": "rytify",
+    "url": "https://rytify.com"
+  },
+  "plugins": [
+    {
+      "name": "rytify",
+      "source": "./plugins/rytify",
+      "description": "Connects Claude Code to the rytify MCP server (https://rytify.com/mcp): verified facts on companies, universities, species, countries, cities and official codes, each with a source and trust level. No key needed.",
+      "category": "knowledge",
+      "tags": ["mcp", "facts", "verification", "companies", "lei", "knowledge-base"]
+    }
+  ]
+}
