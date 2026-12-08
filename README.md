@@ -75,6 +75,8 @@ MCP server address (Streamable HTTP, no authentication): `https://rytify.com/mcp
 
 Listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/) as `com.rytify/rytify`.
 
+[![rytify – The verified memory for AI — listed on Serverdex](https://serverdex.io/brand/badge.svg)](https://serverdex.io/server/com-rytify-rytify?utm_source=badge)
+
 **Claude Code**
 
 ```bash
