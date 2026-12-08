@@ -1,0 +1,26 @@
+{
+  "name": "rytify",
+  "version": "0.3.4",
+  "description": "Verified facts for your agent: companies (LEI, headquarters, legal form), universities, animal species, human genes, airports, countries and official codes, each with source, verbatim quote, date and trust level. Says \"ambiguous\" or \"not_found\" instead of guessing. Free remote MCP server, no API key.",
+  "author": {
+    "name": "rytify"
+  },
+  "homepage": "https://rytify.com/agents",
+  "repository": "https://github.com/RYTIFY-ai/rytify-examples",
+  "license": "MIT",
+  "keywords": [
+    "facts",
+    "verification",
+    "companies",
+    "lei",
+    "research",
+    "knowledge",
+    "mcp"
+  ],
+  "logo": "assets/rytify-logo-400.png",
+  "mcpServers": {
+    "rytify": {
+      "url": "https://rytify.com/mcp"
+    }
+  }
+}
