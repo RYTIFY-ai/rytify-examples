@@ -1,0 +1,53 @@
+name: Test framework examples
+
+# Runs every framework example against the live rytify MCP server (no model key needed:
+# without a key each example lists the tools and calls get_profile for SAP).
+on:
+  pull_request:
+    paths: ["examples/**", ".github/workflows/test-examples.yml"]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * 1"
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        example: [openai-agents, pydantic-ai, crewai]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install
+        working-directory: examples/${{ matrix.example }}
+        run: pip install -r requirements.txt
+      - name: Run against https://rytify.com/mcp
+        working-directory: examples/${{ matrix.example }}
+        env:
+          CREWAI_DISABLE_TELEMETRY: "true"
+          PYDANTIC_AI_NO_VERSION_CHECK: "1"
+        run: |
+          script=$(ls rytify_*.py)
+          python "$script" | tee out.txt
+          grep -q "exact - " out.txt || grep -q "Tool result received: True" out.txt
+
+  node:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        example: [vercel-ai-sdk, mastra]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Install
+        working-directory: examples/${{ matrix.example }}
+        run: npm install
+      - name: Run against https://rytify.com/mcp
+        working-directory: examples/${{ matrix.example }}
+        run: |
+          node rytify-agent.mjs | tee out.txt
+          grep -q "exact - SAP" out.txt
