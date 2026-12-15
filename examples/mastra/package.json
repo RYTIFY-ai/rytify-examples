@@ -1,0 +1,10 @@
+{
+  "name": "rytify-mastra-example",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node rytify-agent.mjs" },
+  "dependencies": {
+    "@mastra/core": "^1.0.0",
+    "@mastra/mcp": "^1.0.0"
+  }
+}

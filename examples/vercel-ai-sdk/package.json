@@ -1,0 +1,11 @@
+{
+  "name": "rytify-vercel-ai-sdk-example",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node rytify-agent.mjs" },
+  "dependencies": {
+    "@ai-sdk/anthropic": "^4.0.0",
+    "@ai-sdk/mcp": "^2.0.0",
+    "ai": "^7.1.0"
+  }
+}
