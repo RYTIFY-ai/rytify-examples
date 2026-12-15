@@ -1,7 +1,7 @@
 """rytify as an MCP toolset for Pydantic AI.
 
 Usage:
-    python rytify_agent.py            # no model key: runs the agent with Pydantic AI's offline TestModel
+    python rytify_agent.py            # no model key: runs the agent with a scripted offline model
     ANTHROPIC_API_KEY=... python rytify_agent.py "Who is the CEO of SAP?"   # real model (any provider works)
 
 Data returned by rytify is governed by https://rytify.com/terms.
@@ -12,7 +12,8 @@ import sys
 
 from pydantic_ai import Agent
 from pydantic_ai.mcp import MCPToolset
-from pydantic_ai.models.test import TestModel
+from pydantic_ai.messages import ModelResponse, TextPart, ToolCallPart
+from pydantic_ai.models.function import FunctionModel
 
 MCP_URL = os.environ.get("RYTIFY_MCP_URL", "https://rytify.com/mcp")
 INSTRUCTIONS = (
@@ -30,13 +31,17 @@ async def main(question):
         print(result.output)
         return
 
-    # Offline: TestModel calls every tool once with generated arguments, so this checks the MCP wiring only.
-    agent = Agent(TestModel(call_tools=["get_profile"]), toolsets=[toolset])
+    # No model key: a scripted model calls get_profile for SAP, so this checks the MCP wiring end to end.
+    def scripted(messages, info):
+        if any(p.part_kind == "tool-return" for m in messages for p in m.parts):
+            return ModelResponse(parts=[TextPart("done")])
+        return ModelResponse(parts=[ToolCallPart("get_profile", {"subject": "SAP"})])
+
+    agent = Agent(FunctionModel(scripted), toolsets=[toolset])
     result = await agent.run("Look up SAP")
-    calls = [p for m in result.all_messages() for p in m.parts if p.part_kind == "tool-call"]
     returns = [p for m in result.all_messages() for p in m.parts if p.part_kind == "tool-return"]
-    print("Tool calls:", [c.tool_name for c in calls])
     print("Tool result received:", bool(returns))
+    print(str(returns[0].content)[:300])
 
 
 if __name__ == "__main__":

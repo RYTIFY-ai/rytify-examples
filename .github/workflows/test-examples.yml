@@ -31,7 +31,7 @@ jobs:
         run: |
           script=$(ls rytify_*.py)
           python "$script" | tee out.txt
-          grep -q "exact - " out.txt || grep -q "Tool result received: True" out.txt
+          grep -q "exact" out.txt
 
   node:
     runs-on: ubuntu-latest

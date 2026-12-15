@@ -4,7 +4,7 @@ Give a [Pydantic AI](https://ai.pydantic.dev/) agent the rytify MCP tools (`http
 
 ```bash
 pip install -r requirements.txt
-python rytify_agent.py                           # offline wiring check with Pydantic AI's TestModel, no model key
+python rytify_agent.py                           # wiring check with a scripted model, no model key
 ANTHROPIC_API_KEY=... python rytify_agent.py "Who is the CEO of SAP and where does the answer come from?"
 ```
 
