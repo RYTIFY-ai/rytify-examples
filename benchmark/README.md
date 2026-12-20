@@ -31,12 +31,18 @@ Each company gets one JSON line in `results-<model>.jsonl`. A summary is printed
 - Stratum **A**: 50 companies with a confirmed stock ticker.
 - Stratum **B**: 50 companies without a ticker, excluding Australian "Pty" companies.
 
-## Published result (19 December 2026, LEI, n = 100 each)
+One run per model. All 100 are companies rytify already has, so the "with rytify" numbers show that the model uses the lookup correctly, not how much rytify covers.
+
+## Published results (19 and 20 December 2026, LEI, n = 100 each)
 
 | Model | Alone: correct / wrong / no answer | With rytify: correct / wrong / no answer |
 |---|---|---|
 | claude-haiku-5-5 | 0 / 0 / 100 | 95 / 0 / 5 |
 | claude-sonnet-5-5 | 1 / 0 / 99 | 99 / 0 / 1 |
+| gemini-3.1-flash-lite (20 Dec) | 1 / 93 / 6 | 100 / 0 / 0 |
+| gemini-3.5-flash (20 Dec) | 2 / 81 / 17 | 100 / 0 / 0 |
+
+The Claude models declined when unsure. The Gemini models answered with invented LEIs: 173 of the 174 wrong ones fail the ISO 17442 check digit, and the remaining one does not exist at GLEIF. The Gemini runs used function calling with the same `get_profile` tool, a thinking budget of 512 tokens and no web search. `run.py` currently runs Claude models only.
 
 The city comparison is a side number only. Many US companies list a registered agent in Wilmington, Delaware, as their GLEIF address, so a correct operational headquarters can count as "wrong".
 
