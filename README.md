@@ -1,6 +1,6 @@
 # rytify examples
 
-**rytify is the verified memory for AI.** It gives AI agents facts with a source, a date and a trust level, on all kinds of topics: companies, countries, cities, crypto assets and more. Companies are the current focus.
+**rytify is the verified memory for AI.** It gives AI agents facts with a source, a date and a trust level, on all kinds of topics: companies (with LEI), universities and research organisations, animal and plant species, human genes, countries, cities, official codes and more.
 
 This repository shows how to connect rytify to your AI tools in a few minutes, through the **MCP server** or the plain **JSON API**. No key and no sign-up are needed for asking questions.
 
@@ -12,7 +12,9 @@ This repository shows how to connect rytify to your AI tools in a few minutes, t
 
 > rytify is in early access (open alpha). Facts with sources only. No investment, medical or legal advice, no prices.
 
-**Where it stands (29 Nov 2026, live numbers at https://rytify.com/stats):** about 14,500 published facts on about 3,000 companies plus a few countries, cities and crypto assets; about 8,200 of them confirmed. Facts that fail review are held back, not published: currently about 15,000 statements are in quarantine. Coverage is still small and growing; if a subject is missing, `get_profile` says `not_found` instead of guessing.
+**Live numbers:** https://rytify.com/stats. If a subject is missing, `get_profile` says `not_found` instead of guessing.
+
+**Does it help?** In our [model-alone vs. model-with-lookup test](https://rytify.com/blog/verified-data-mcp-model-alone-vs-lookup) on 100 companies, models alone answered almost no LEIs correctly (they declined rather than invent); with rytify they got 95 to 99 of 100 right. Run it yourself: [benchmark](benchmark).
 
 ## Try it in five seconds
 
@@ -181,6 +183,7 @@ Give at least one of `subject`, `lei` or `domain`.
 
 | Folder | Shows |
 |---|---|
+| [benchmark](benchmark) | Re-run the comparison test: model alone vs. model with rytify, checked live against GLEIF |
 | [examples/curl](examples/curl) | The API from the command line |
 | [examples/python](examples/python) | Profile lookup with handling of ambiguous names (standard library only) |
 | [examples/javascript](examples/javascript) | The same in Node.js / browser `fetch` |
@@ -198,6 +201,13 @@ Give at least one of `subject`, `lei` or `domain`.
 | [integrations](integrations) | rytify pages for the Haystack and Google ADK integration catalogs |
 
 Other frameworks connect through MCP with one setting, for example CrewAI (`mcps=["https://rytify.com/mcp"]`), Haystack (`MCPToolset` with `StreamableHttpServerInfo`) and Google ADK (`McpToolset` with `StreamableHTTPConnectionParams`).
+
+## Tools for people
+
+Small single-purpose pages on rytify.com, each reading one official source live:
+
+- [LEI lookup](https://rytify.com/tools/lei-lookup): legal name, LEI status, addresses, registry number and parent companies from GLEIF.
+- [MiCA register check](https://rytify.com/tools/mica-check): is a crypto-asset service provider in ESMA's interim MiCA register, with its services as listed. Facts only, no advice.
 
 ## How to read the answers
 
