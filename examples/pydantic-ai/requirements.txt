@@ -1,0 +1,2 @@
+pydantic-ai-slim[anthropic,openai]>=2.81
+fastmcp
