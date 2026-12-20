@@ -14,7 +14,7 @@ This repository shows how to connect rytify to your AI tools in a few minutes, t
 
 **Live numbers:** https://rytify.com/stats. If a subject is missing, `get_profile` says `not_found` instead of guessing.
 
-**Does it help?** In our [model-alone vs. model-with-lookup test](https://rytify.com/blog/verified-data-mcp-model-alone-vs-lookup) on 100 companies, models alone answered almost no LEIs correctly (they declined rather than invent); with rytify they got 95 to 99 of 100 right. Run it yourself: [benchmark](benchmark).
+**Does it help?** In our [model-alone vs. model-with-lookup test](https://rytify.com/blog/verified-data-mcp-model-alone-vs-lookup) on 100 companies, models alone answered almost no LEIs correctly: two Claude models declined, two Gemini models invented 93 and 81 wrong LEIs; with rytify they got 95 to 100 of 100 right. Run it yourself: [benchmark](benchmark).
 
 ## Try it in five seconds
 
