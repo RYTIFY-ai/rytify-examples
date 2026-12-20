@@ -2,12 +2,11 @@ name: Test framework examples
 
 # Runs every framework example against the live rytify MCP server (no model key needed:
 # without a key each example lists the tools and calls get_profile for SAP).
+# No schedule on purpose: run it by hand (workflow_dispatch) or on pull requests.
 on:
   pull_request:
     paths: ["examples/**", ".github/workflows/test-examples.yml"]
   workflow_dispatch:
-  schedule:
-    - cron: "17 5 * * 1"
 
 jobs:
   python:
