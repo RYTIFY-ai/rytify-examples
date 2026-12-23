@@ -9,3 +9,5 @@ Thin client packages for frameworks that list integrations only as published pac
 | [`ai-sdk`](ai-sdk/) (`@rytify/ai-sdk`) | npm | Vercel AI SDK (`rytifyTools()`) |
 
 Releases are published from GitHub Actions with trusted publishing (no tokens stored): push a tag `langchain-rytify-v0.1.0`, `llama-index-tools-rytify-v0.1.0` or `ai-sdk-v0.1.0`.
+
+First npm release only: npm needs the package to exist before a trusted publisher can be added, so that one release uses the repository secret `NPM_TOKEN`. Delete the secret once the trusted publisher works.

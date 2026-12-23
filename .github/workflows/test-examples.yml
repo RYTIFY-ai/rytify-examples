@@ -5,7 +5,7 @@ name: Test framework examples
 # No schedule on purpose: run it by hand (workflow_dispatch) or on pull requests.
 on:
   pull_request:
-    paths: ["examples/**", ".github/workflows/test-examples.yml"]
+    paths: ["examples/**", "packages/ai-sdk/**", ".github/workflows/test-examples.yml"]
   workflow_dispatch:
 
 jobs:
@@ -50,3 +50,23 @@ jobs:
         run: |
           node rytify-agent.mjs | tee out.txt
           grep -q "exact - SAP" out.txt
+
+  package-ai-sdk:
+    runs-on: ubuntu-latest
+    defaults:
+      run: { working-directory: packages/ai-sdk }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+      - name: Test against https://rytify.com
+        run: npm test
+        env: { RYTIFY_BASE_URL: "https://rytify.com" }
+      - name: Install the packed package like a user would
+        run: |
+          tarball="$PWD/$(npm pack --silent)"
+          mkdir "$RUNNER_TEMP/app" && cd "$RUNNER_TEMP/app" && npm init -y >/dev/null
+          npm install --no-audit --no-fund "$tarball" ai zod
+          node --input-type=module -e "import { rytifyTools } from '@rytify/ai-sdk'; console.log(Object.keys(rytifyTools()))"
