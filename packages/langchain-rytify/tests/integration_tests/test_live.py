@@ -15,7 +15,7 @@ def test_profile_exact():
 
 
 def test_profile_ambiguous_does_not_guess():
-    data = json.loads(RytifyProfileTool().invoke({"subject": "Continental"}))
+    data = json.loads(RytifyProfileTool().invoke({"subject": "Delta"}))
     assert data["resolution"]["status"] == "ambiguous"
     assert data["resolution"]["candidates"]
 

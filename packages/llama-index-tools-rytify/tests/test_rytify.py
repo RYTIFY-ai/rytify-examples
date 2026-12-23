@@ -23,5 +23,5 @@ def test_profile_needs_identifier():
 def test_profile_live():
     data = RytifyToolSpec().get_profile(subject="SAP")
     assert data["resolution"]["status"] == "exact"
-    amb = RytifyToolSpec().get_profile(subject="Continental")
+    amb = RytifyToolSpec().get_profile(subject="Delta")
     assert amb["resolution"]["status"] == "ambiguous"
