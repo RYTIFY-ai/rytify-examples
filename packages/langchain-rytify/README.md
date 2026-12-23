@@ -54,9 +54,9 @@ print(result["messages"][-1].content)
 
 ```python
 import json
-data = json.loads(RytifyProfileTool().invoke({"subject": "Continental"}))
+data = json.loads(RytifyProfileTool().invoke({"subject": "Delta"}))
 data["resolution"]["status"]   # "ambiguous"
-data["ask_user"]               # "Which one do you mean: Continental AG (Hannover, Germany), ..."
+data["ask_user"]               # "Which one do you mean: Delta Air Lines (Atlanta, United States), ..."
 ```
 
 ## Prefer MCP?

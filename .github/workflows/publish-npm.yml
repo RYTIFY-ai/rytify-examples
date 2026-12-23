@@ -4,6 +4,10 @@ on:
   push:
     tags: ["ai-sdk-v*"]
 
+# npm only accepts a trusted publisher for a package that already exists. The very first release
+# therefore uses the repository secret NPM_TOKEN. Afterwards: add this workflow as trusted publisher
+# on npmjs.com and delete the secret; npm prefers trusted publishing whenever it is set up.
+
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -18,4 +22,8 @@ jobs:
         with: { node-version: "24", registry-url: "https://registry.npmjs.org" }
       - run: npm install --no-audit --no-fund
       - run: npm run build && npm test
+      - name: Tag must match the package version
+        run: test "$GITHUB_REF_NAME" = "ai-sdk-v$(node -p "require('./package.json').version")"
       - run: npm publish --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
