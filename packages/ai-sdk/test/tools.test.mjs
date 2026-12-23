@@ -10,6 +10,6 @@ test('getProfile exact and ambiguous', { skip: !base }, async () => {
   const t = rytifyTools({ baseUrl: base });
   const sap = await t.getProfile.execute({ subject: 'SAP' }, { toolCallId: '1', messages: [] });
   assert.equal(sap.resolution.status, 'exact');
-  const c = await t.getProfile.execute({ subject: 'Continental' }, { toolCallId: '2', messages: [] });
+  const c = await t.getProfile.execute({ subject: 'Delta' }, { toolCallId: '2', messages: [] });
   assert.equal(c.resolution.status, 'ambiguous');
 });
