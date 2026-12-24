@@ -1,8 +1,8 @@
 {
   "name": "rytify",
   "displayName": "rytify",
-  "version": "0.3.4",
-  "description": "Verified facts for AI agents: companies, universities, species, countries, cities and official codes, each with a source, a date and a trust level. Remote MCP server, no key needed.",
+  "version": "0.4.0",
+  "description": "Look up companies, universities, species, countries and official codes with a source and trust level for each fact. Check company lists and fact-check drafts. Free, no key needed.",
   "author": {
     "name": "rytify",
     "url": "https://rytify.com"
