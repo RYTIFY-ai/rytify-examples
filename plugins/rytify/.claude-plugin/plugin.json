@@ -1,7 +1,7 @@
 {
   "name": "rytify",
   "displayName": "rytify",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Look up companies, universities, species, countries and official codes with a source and trust level for each fact. Check company lists and fact-check drafts. Free, no key needed.",
   "author": {
     "name": "rytify",
@@ -11,9 +11,8 @@
   "repository": "https://github.com/RYTIFY-ai/rytify-examples",
   "license": "MIT",
   "keywords": ["mcp", "facts", "verification", "companies", "lei", "knowledge-base"],
-  "icon": "./logo.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://rytify.com/agents",
   "privacyPolicyUrl": "https://rytify.com/privacy",
-  "termsOfServiceUrl": "https://rytify.com/terms",
-  "network": { "hosts": ["rytify.com"] }
+  "termsOfServiceUrl": "https://rytify.com/terms"
 }
