@@ -36,4 +36,4 @@ This repository is also a Claude Code plugin marketplace. Inside Claude Code:
 /plugin install rytify@rytify
 ```
 
-The plugin only adds the MCP server above; it runs no local code.
+The plugin adds the MCP server above and two skills: `check-company-list` (legal name, LEI, LEI status and headquarters for a list of companies) and `fact-check-draft` (checks the statements in a text and shows the source of each). It runs no local code.
