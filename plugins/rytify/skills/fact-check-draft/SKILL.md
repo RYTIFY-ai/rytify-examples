@@ -10,7 +10,7 @@ description: Fact-check a draft, article, report or AI answer against rytify's s
 3. Give each statement one verdict:
    - **Supported**: a `confirmed` fact says the same.
    - **Probably right**: a `likely` fact says the same.
-   - **Contradicted**: rytify has a different value. Quote both values, with the date of the rytify fact. Check first whether the draft means an earlier date or a different company with a similar name.
+   - **Contradicted**: rytify has a different value. Quote both values, with the date of the rytify fact (call `get_profile` with `detail: "full"` to see it). Check first whether the draft means an earlier date or a different company with a similar name.
    - **Sources conflict**: the fact is `disputed`.
    - **Not checked**: rytify has nothing on it, or the subject is `ambiguous`. This is not a sign that the statement is wrong.
 4. Reply with a table: statement, verdict, value in rytify, source link. Put contradicted statements first.
